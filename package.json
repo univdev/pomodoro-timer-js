@@ -1,0 +1,53 @@
+{
+  "name": "pomodoro-timer-js",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/main.cjs.js",
+  "module": "dist/main.esm.js",
+  "unpkg": "dist/main.umd.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "production": {
+        "import": "./dist/esm/main.min.js",
+        "require": "./dist/cjs/main.min.js",
+        "browser": "./dist/umd/main.min.js"
+      },
+      "development": {
+        "import": "./dist/esm/main.js",
+        "require": "./dist/cjs/main.js",
+        "browser": "./dist/umd/main.js"
+      },
+      "require": "./dist/cjs/main.js",
+      "import": "./dist/esm/main.js",
+      "browser": "./dist/umd/main.js"
+    }
+  },
+  "scripts": {
+    "dev": "rollup -c -w",
+    "build": "rollup -c",
+    "build:worker-timer": "tsc src/worker-timer.ts --outFile dist/worker-timer.js --module system"
+  },
+  "keywords": [
+    "Pomodoro",
+    "Timer",
+    "Typescript"
+  ],
+  "author": {
+    "name": "Univdev",
+    "email": "pcydeveloper@gmail.com",
+    "url": "https://github.com/univdev"
+  },
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.1.4",
+    "rollup": "^4.50.2",
+    "rollup-plugin-dts": "^6.2.3",
+    "tslib": "^2.8.1"
+  }
+}
